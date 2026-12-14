@@ -12,3 +12,39 @@ main{max-width:1700px;margin:auto;padding:27px clamp(12px,3vw,42px) 60px}.hero{d
 .modalbg{display:none;position:fixed;inset:0;background:#020711cc;z-index:20;align-items:center;justify-content:center;padding:16px}.modalbg.show{display:flex}.modal{width:min(690px,100%);max-height:86vh;overflow:auto;background:#121f34;border:1px solid #40577b;border-radius:20px;padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center}.modal h2{font-size:21px;margin:0}.close{background:#1e304b;border:1px solid #486080;border-radius:9px;padding:7px 11px}.modal p,.modal li{font-size:13px;color:#d0dced;line-height:1.9}.choice{display:block;width:100%;text-align:right;padding:11px;margin:7px 0;background:#1d2d47;border:1px solid #405778;border-radius:11px}.choice.correct{border-color:var(--mint);background:#174238}.choice.wrong{border-color:var(--rose);background:#49283e}
 footer{text-align:center;color:#788aa8;font-size:10px;margin:24px 0}
 @media(max-width:1100px){.layout{grid-template-columns:1fr}.details{min-height:unset;max-height:none;position:static}.mapscroll{max-height:650px}}@media(max-width:650px){.top{height:68px}.brand small{display:none}.hero{align-items:flex-start;flex-direction:column}.count{display:none}.below{grid-template-columns:1fr}.mapheader{align-items:flex-start;flex-direction:column}}
+
+
+/* Roadmap presentation */
+.mapbox{background:linear-gradient(145deg,#12243a,#101a2b 62%,#17223a)}
+.mapheader span{color:#d3e4f4}
+.legend{background:linear-gradient(90deg,#12263a,#17243b);padding:13px 18px}
+.legend span{font-size:11px}
+.mapscroll{background-color:#13263a;background-image:radial-gradient(#46617e 1px,transparent 1px),linear-gradient(135deg,#173047 0%,#14243a 48%,#19283d 100%);background-size:23px 23px,100% 100%;border-radius:0 0 20px 20px}
+.map{min-width:1350px}
+.road-edge{fill:none;stroke:#07111f;stroke-width:27;stroke-linecap:round;stroke-linejoin:round;opacity:.95;filter:drop-shadow(0 4px 4px #0008)}
+.road-edge.active{stroke:#263d53;stroke-width:31;opacity:1}
+.road-edge.faded{opacity:.22}
+.road-center{fill:none;stroke:#f6e6ad;stroke-width:2.6;stroke-dasharray:12 12;stroke-linecap:round;opacity:.85}
+.road-center.active{stroke:#fff4c8;stroke-width:3.5;opacity:1}
+.edge-label{font:800 12px 'IBM Plex Sans Arabic';fill:#fff5d6;text-anchor:middle;paint-order:stroke;stroke:#14243a;stroke-width:6px;stroke-linejoin:round}
+.node{cursor:pointer;transition:opacity .2s}
+.node.dim{opacity:.3}
+.station-card{stroke:#d5e5f8;stroke-width:1.7;filter:drop-shadow(0 9px 12px #0008);transition:filter .18s,stroke-width .18s}
+.node:hover .station-card,.node.selected .station-card{stroke:#fff;stroke-width:3.4;filter:drop-shadow(0 0 16px #7de8e6aa)}
+.node.upstream .station-card{stroke:#f6d17d;stroke-width:3}
+.node.downstream .station-card{stroke:#7de4bd;stroke-width:3}
+.node .en{font:800 13px Manrope;fill:#fff;text-anchor:middle}
+.node .ar{font:700 12px 'IBM Plex Sans Arabic';fill:#f4f7ff;text-anchor:middle}
+.node .mini{font:600 9px Manrope;fill:#d5e5f8;text-anchor:middle}
+.station-badge{fill:#0c1728;stroke:#fff;stroke-width:1.5}
+.station-number{font:800 10px Manrope;fill:#fff;text-anchor:middle}
+.start-sign rect{fill:#b9f0d6;stroke:#eafff4;stroke-width:1}
+.start-sign text{font:800 10px 'IBM Plex Sans Arabic';fill:#103b32;text-anchor:middle}
+.relation-group{margin-top:13px;padding-top:10px;border-top:1px solid #2c4263}
+.relation-group h3{margin:0 0 7px;color:var(--amber);font-size:12px}
+.relation-link{display:flex;flex-direction:column;gap:3px;width:100%;text-align:right;margin:6px 0;padding:9px 11px;border:1px solid #3b5577;border-radius:11px;background:#1a2c44}
+.relation-link:hover{background:#263e5c;border-color:var(--cyan)}
+.relation-link span{font-size:11px;font-weight:700}
+.relation-link small{font-size:10px;color:#a9c2dc}
+.no-relation{font-size:11px;color:#9eb0c8}
+@media(max-width:650px){.mapscroll{padding:10px}.mapheader span{line-height:1.7}}
