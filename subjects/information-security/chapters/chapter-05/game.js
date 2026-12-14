@@ -29,12 +29,6 @@ function makeLabel(text,color='#ffffff'){
  const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthWrite:false}));
  sprite.scale.set(12,3,1);return sprite;
 }
-function addTree(x,z,scale=1){
- const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22*scale,.32*scale,2.2*scale,7),mat(0x604b38));trunk.position.set(x,1.05*scale,z);trunk.castShadow=true;scene.add(trunk);
- for(let j=0;j<3;j++){const crown=new THREE.Mesh(new THREE.ConeGeometry((1.35-j*.18)*scale,2.3*scale,7),mat(j%2?0x2d705d:0x347d67));crown.position.set(x,(2.4+j*.7)*scale,z);crown.castShadow=true;scene.add(crown)}
-}
-function addRock(x,z,s){const o=new THREE.Mesh(new THREE.DodecahedronGeometry(s,0),stoneMat);o.position.set(x,s*.55,z);o.rotation.set(Math.random(),Math.random(),Math.random());o.castShadow=true;scene.add(o)}
-for(let z=20;z>-900;z-=36){addTree(-27-Math.sin(z*.02)*4,z,.8+Math.abs(Math.sin(z))*.4);addTree(27+Math.cos(z*.025)*4,z,.8+Math.abs(Math.cos(z))*.4);if(z%44===0){addRock(-22,z-9,1.3);addRock(22,z-4,1.1)}}
 const road=new THREE.Mesh(new THREE.PlaneGeometry(34,1100),roadMat);road.rotation.x=-Math.PI/2;road.position.set(0,.015,-480);road.receiveShadow=true;scene.add(road);
 for(const x of [-17,17]){const curb=new THREE.Mesh(new THREE.BoxGeometry(.22,.18,1100),edgeMat);curb.position.set(x,.1,-480);scene.add(curb)}
 for(let z=18;z>-1040;z-=32){const dash=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,3.2),mat(0xd8d4b5));dash.position.set(0,.04,z);scene.add(dash)}
