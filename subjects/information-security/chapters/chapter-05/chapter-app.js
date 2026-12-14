@@ -13,5 +13,32 @@ compare:`<h3>ACL vs Capabilities</h3><ul><li><b>ACL — قائمة التحكم 
 traps:`<ul><li><b>Logging ≠ Prevention:</b> السجلات تساعد في تحديد التهديد والتعافي، لكنها لا تمنع الحدث.</li><li><b>Identification ≠ Authentication:</b> كتابة اسم المستخدم لا تثبت ملكية الهوية.</li><li><b>Authentication ≠ Authorization:</b> نجاح الدخول لا يعني امتلاك كل الصلاحيات.</li><li><b>ACL ≠ Capabilities:</b> ACL من منظور Object؛ Capabilities من منظور Subject.</li><li><b>Backup ≠ Archive:</b> الاستعادة الدورية تختلف عن الاحتفاظ طويل المدى.</li><li><b>EFS ≠ BitLocker:</b> EFS للملفات والمجلدات؛ BitLocker لتشفير القرص كاملًا.</li><li><b>FRR vs FAR:</b> FRR يرفض المستخدم الصحيح؛ FAR يقبل غير المصرح له.</li><li><b>CER:</b> نقطة تساوي FRR وFAR، وليست معدلًا ثالثًا مستقلًا عن تقاطعهما.</li></ul>`,
 quick:`<ul><li><b>OS — نظام التشغيل:</b> وسيط بين المستخدم والعتاد وبيئة لتشغيل البرامج.</li><li><b>OS Security — أمن النظام:</b> يمنع انتهاك الصلاحيات وتأثير البرامج الخاطئة على غيرها ويرفع الاعتمادية.</li><li><b>Hardening — التقوية:</b> إزالة غير الضروري، ضبط المستخدمين والصلاحيات، تثبيت الضوابط، ثم الاختبار.</li><li><b>Logging — السجلات:</b> تحديد وتحليل ما حدث بعد الحدث.</li><li><b>Backup — النسخ الاحتياطي:</b> نسخ دورية. <b>Archive — الأرشفة:</b> احتفاظ طويل المدى.</li><li><b>Access Control — التحكم بالوصول:</b> من يستخدم أي مورد وكيف.</li><li><b>Four Functions — الوظائف الأربع:</b> Identification → Authentication → Authorization → Accountability.</li><li><b>Matrix — المصفوفة:</b> Subjects × Objects × Rights.</li><li><b>ACL:</b> Object / Column. <b>Capabilities:</b> Subject / Row.</li><li><b>RBAC:</b> User → Role → Privileges.</li><li><b>Biometrics:</b> FRR, FAR, CER؛ في جدول الأخطاء LOW أفضل.</li></ul>`
 };
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));let k=b.dataset.mode;if(k==='recall'){let qs=[["ما الذي يجيب عنه ACL بسرعة؟",["ما الموارد التي يستطيع المستخدم الوصول لها؟","من المستخدمون المسموح لهم على هذا المورد؟","ما دور المستخدم الوظيفي؟"],1,"ACL مرتبطة بالـ Object؛ لذلك تعرض المستخدمين وحقوقهم على المورد."],["نجاح Authentication يعني أن المستخدم...",["يستطيع كل شيء","تم إثبات هويته فقط، ثم تحدد Authorization صلاحياته","أصبحت أفعاله غير قابلة للتتبع"],1,"المصادقة تثبت الهوية، والتفويض يحدد المسموح."],["أي ضابط لا يمنع الحدث لكنه يساعد على التحقيق بعده؟",["Logging","Hardening","Encryption"],0,"السجلات تساعد على تحديد التهديد والتعافي، لا الوقاية."],["ماذا تعني CER؟",["معدل رفض المستخدم الصحيح","معدل قبول غير المصرح له","نقطة تساوي FRR وFAR"],2,"CER هي نقطة تقاطع FRR وFAR."]];let i=0;modal('اختبار استرجاع سريع','<div id="quiz"></div>');function q(){let z=qs[i];document.getElementById('quiz').innerHTML=`<p><b>سؤال ${i+1} / ${qs.length}</b> — ${z[0]}</p>`+z[1].map((o,j)=>`<button class="choice" data-j="${j}">${o}</button>`).join('')+'<p id="fb"></p><button class="btn" id="next" style="display:none">التالي</button>';document.querySelectorAll('.choice').forEach(el=>el.onclick=()=>{document.querySelectorAll('.choice').forEach(x=>x.disabled=true);let ok=+el.dataset.j===z[2];el.classList.add(ok?'correct':'wrong');document.querySelectorAll('.choice')[z[2]].classList.add('correct');document.getElementById('fb').textContent=(ok?'إجابة صحيحة. ':'مو صحيح. ')+z[3];document.getElementById('next').style.display='inline-block'});document.getElementById('next').onclick=()=>{i++;if(i===qs.length)document.getElementById('quiz').innerHTML='<p>خلص الاختبار! جربي الآن تتبع الأسهم من الذاكرة.</p>';else q()}}q()}else modal(({compare:'مقارنة المفاهيم',traps:'فخاخ الاختبار',quick:'مراجعة سريعة'})[k],content[k])});
+
+function learningView(mode){
+ const d=selected && nodeLearning[selected];
+ if(!d){modal('اختاري مفهومًا أولًا','<p>حددي بطاقة من الخريطة، وبعدها بتظهر أسئلتها ومقارنتها والفخاخ المرتبطة فيها.</p>');return;}
+ if(mode==='recall'){
+  const q=d.quiz;let chosen=false;
+  modal('اختبري فهمك · '+P[selected].en,'<div id="nodeQuiz"></div>');
+  const root=document.getElementById('nodeQuiz');
+  root.innerHTML='<p>'+q.question+'</p>'+q.options.map((o,i)=>'<button class="choice" data-i="'+i+'">'+o+'</button>').join('')+'<p id="nodeFeedback"></p>';
+  root.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+   if(chosen)return;chosen=true;const ok=Number(b.dataset.i)===q.answer;
+   b.classList.add(ok?'correct':'wrong');root.querySelectorAll('.choice')[q.answer].classList.add('correct');
+   document.getElementById('nodeFeedback').textContent=(ok?'إجابة صحيحة. ':'مو صحيح. ')+q.explanation;
+  });
+ }else if(mode==='compare'){
+  if(!d.compare){modal('المقارنة · '+P[selected].en,'<p>ما فيه مقارنة مباشرة مناسبة لهذا المفهوم؛ الأفضل فهم تعريفه وعلاقته بالمفاهيم المتصلة بدل فرض مقارنة غير دقيقة.</p>');return;}
+  const c=d.compare;modal('مقارنة · '+P[selected].en,'<h3>'+c.left.name+'</h3><p>'+c.left.role+'</p><h3>'+c.right.name+'</h3><p>'+c.right.role+'</p><p><b>العلاقة:</b> '+c.relationship+'</p><p>'+c.note+'</p>');
+ }else if(mode==='traps'){
+  if(!d.trap){modal('فخاخ · '+P[selected].en,'<p>ما فيه فخ شائع موثق لهذا المفهوم ضمن بيانات المراجعة الحالية.</p>');return;}
+  modal('انتبهي للفخ · '+P[selected].en,'<p><b>العبارة المضللة:</b> '+d.trap.statement+'</p><p><b>التصحيح:</b> '+d.trap.correction+'</p>');
+ }else{
+  const p=P[selected];modal('مراجعة سريعة · '+p.en,'<p>'+p.def+'</p><p>'+p.desc+'</p><p><b>مثال:</b> '+p.example+'</p>');
+ }
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));
+ learningView(b.dataset.mode);
+});
 draw();
