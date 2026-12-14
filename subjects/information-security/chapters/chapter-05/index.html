@@ -2,10 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أطلس أمن المعلومات | Chapter 05</title>
+<title>درسماب | Chapter 05</title>
 <link rel="stylesheet" href="./chapter.css"></head>
 <body>
-<header class="top"><div class="brand"><div class="logo">IS</div><div><strong>أطلس أمن المعلومات</strong><small>INFORMATION SECURITY · CONCEPT ATLAS</small></div></div>
+<header class="top"><div class="brand"><div class="logo">IS</div><div><strong>درسماب</strong><small>INFORMATION SECURITY · CONCEPT ATLAS</small></div></div>
 <div class="chapter"><button id="chapterBtn">اختيار الشابتر　⌄</button><div class="menu" id="chapterMenu">
 <button class="active"><span>Chapter 05 · OS Security & Access Control</span><b>05</b></button>
 <button data-coming="06"><span>Chapter 06</span><small>قريبًا</small></button><button data-coming="07"><span>Chapter 07</span><small>قريبًا</small></button><button data-coming="08"><span>Chapter 08</span><small>قريبًا</small></button><button data-coming="09"><span>Chapter 09</span><small>قريبًا</small></button><button data-coming="10"><span>Chapter 10</span><small>قريبًا</small></button>
@@ -14,7 +14,7 @@
 <section class="hero"><div><div class="eyebrow">IS 493 / MODULE 05</div><h1>OS Security & Access Control Lists</h1><p>خريطة مفاهيم موسعة: التفاصيل الأساسية موزعة على البطاقات، والأسهم تشرح العلاقات والتسلسل.</p></div><div class="count"><b>52</b><small>SLIDES · SOURCE COVERAGE</small></div></section>
 <div class="toolbar"><div class="tabs" id="tabs">
 <button class="tab active" data-map="overview">الصورة الكاملة</button><button class="tab" data-map="os">Operating System</button><button class="tab" data-map="hardening">OS Hardening</button><button class="tab" data-map="controls">Security Controls</button><button class="tab" data-map="windows">Windows Security</button><button class="tab" data-map="access">Access Control</button><button class="tab" data-map="matrix">Matrix · ACL · Capabilities</button><button class="tab" data-map="bio">Authentication · Biometrics</button>
-</div><div class="actions"><button class="action" data-action="start">🚩 ابدئي من البداية</button><button class="action" data-mode="recall">🧠 اختبريني</button><button class="action" data-mode="compare">⚖️ قارنّي</button><button class="action" data-mode="traps">⚠️ انتبهي للفخاخ</button><button class="action" data-mode="quick">⚡ مراجعة سريعة</button></div></div>
+</div><div class="actions"><a class="action game-entry" href="./game.html">🎮 ادخلي عالم الشابتر</a><button class="action" data-action="start">🚩 ابدئي من البداية</button><button class="action" data-mode="recall">🧠 اختبريني</button><button class="action" data-mode="compare">⚖️ قارنّي</button><button class="action" data-mode="traps">⚠️ انتبهي للفخاخ</button><button class="action" data-mode="quick">⚡ مراجعة سريعة</button></div></div>
 <section class="layout"><div class="mapbox"><div class="mapheader"><b id="mapTitle">الصورة الكاملة · Chapter 05</b><span>طريق المفاهيم · اتبعي الأسهم بين المحطات</span></div><div class="legend"><span><i class="linekey"></i> الطريق يوضح اتجاه العلاقة</span><span><i class="dotkey"></i> كل محطة مفهوم قابل للاستكشاف</span><span>اضغطي محطة لمعرفة ما يرتبط بها</span></div><div class="mapscroll"><svg id="mapSvg" class="map" viewBox="0 0 1450 950" aria-label="Detailed concept map"></svg></div></div>
 <aside class="details" id="details"><div class="kicker">CONCEPT EXPLORER</div><h2>اختاري مفهومًا من الخريطة</h2><div class="translation">كل مصطلح إنجليزي ومعه المقابل العربي</div><p>التفاصيل الأساسية موجودة داخل البطاقات؛ اضغطي أي بطاقة لعرض تعريفها ومثال مختصر ورقم السلايد.</p><div class="examples"><b>كيف تقرئين الخريطة؟</b><p>ابدئي من المحطات التي لا تسبقها روابط، ثم اتبعي الطريق. مو كل سهم يعني شرطًا لازمًا؛ العبارة المكتوبة عليه تحدد طبيعة العلاقة.</p></div><div class="meta"><span class="tag">English + عربي</span><span class="tag">Slide-based</span><span class="tag">Detailed links</span></div></aside></section>
 <section class="below"><div class="info"><b>مسار الفكرة (Concept Path)</b><p>كل خريطة تفكك الفكرة الكبيرة إلى مفاهيم فرعية. اللوحة الجانبية مختصرة عمدًا؛ التفاصيل الأساسية موجودة في البطاقات وروابطها.</p><div class="flowline" id="path"><span>Operating System</span><i>→</i><span>Hardening</span><i>→</i><span>Access Control</span></div></div></section>
