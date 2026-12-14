@@ -1,1 +1,70 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Study Maps</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Arial, sans-serif;
+      background: #f5f7fb; color: #182238;
+    }
+    header {
+      background: #172554; color: white;
+      padding: 45px 20px; text-align: center;
+    }
+    header h1 { margin: 0 0 12px; font-size: 34px; }
+    header p { color: #dbeafe; }
+    main { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+      gap: 20px;
+    }
+    a.card {
+      display: block; background: white; padding: 28px;
+      border-radius: 18px; text-decoration: none; color: inherit;
+      border: 1px solid #e2e8f0; transition: .2s;
+    }
+    a.card:hover { transform: translateY(-5px); border-color: #64748b; }
+    .icon { font-size: 34px; }
+    .card h2 { margin: 15px 0 8px; }
+    .card p { color: #64748b; line-height: 1.8; }
+    footer { text-align: center; color: #64748b; padding: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Study Maps</h1>
+    <p>مساحتك التفاعلية لفهم المواد والشابترات</p>
+  </header>
+
+  <main>
+    <h2>المواد الدراسية</h2>
+    <p>اختاري المادة للانتقال إلى خرائطها التعليمية.</p>
+
+    <section class="grid">
+      <a class="card" href="subjects/information-security/">
+        <div class="icon">🔐</div>
+        <h2>Information Security</h2>
+        <p>أمن المعلومات — المفاهيم والحماية والتحكم بالوصول.</p>
+      </a>
+
+      <a class="card" href="subjects/database/">
+        <div class="icon">🗄️</div>
+        <h2>Database</h2>
+        <p>قواعد البيانات — المفاهيم والفهارس والاستعلامات.</p>
+      </a>
+
+      <a class="card" href="subjects/data-analytics/">
+        <div class="icon">📊</div>
+        <h2>Data Analytics</h2>
+        <p>تحليل البيانات — التحليل والنماذج والتقنيات.</p>
+      </a>
+    </section>
+  </main>
+
+  <footer>My Study Maps · مساحة تعلمك</footer>
+</body>
+</html>
