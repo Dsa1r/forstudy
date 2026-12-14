@@ -9,5 +9,9 @@ const curated = {
 };
 export const nodeLearning = Object.fromEntries(Object.entries(P).map(([id, concept]) => {
  const custom=curated[id]||{};
- return [id,{quiz:custom.quiz||{question:'Which statement best describes '+concept.en+'?',options:[concept.def,'It is unrelated to operating-system security.','It automatically grants every user full access.'],answer:0,explanation:concept.desc},compare:custom.compare||null,trap:custom.trap||null}];
+ const alternatives=Object.entries(P).filter(([otherId])=>otherId!==id).map(([,other])=>other.def).slice(0,2);
+ const fallbackOptions=[concept.def,...alternatives];
+ const answer=Object.keys(P).indexOf(id)%3;
+ const options=fallbackOptions.map((_,i)=>fallbackOptions[(i-answer+3)%3]);
+ return [id,{quiz:custom.quiz||{question:'Which statement best describes '+concept.en+'?',options,answer,explanation:concept.desc},compare:custom.compare||null,trap:custom.trap||null}];
 }));
