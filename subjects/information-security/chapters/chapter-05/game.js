@@ -5,16 +5,16 @@ import { nodeLearning } from './data/node-learning.js';
 const canvas=document.querySelector('#world');
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x9ac7d2);
-scene.fog=new THREE.FogExp2(0x9ac7d2,0.009);
-const camera=new THREE.PerspectiveCamera(80,innerWidth/innerHeight,.1,900);
+scene.fog=new THREE.FogExp2(0x9ac7d2,0.0035);
+const camera=new THREE.PerspectiveCamera(88,innerWidth/innerHeight,.1,1500);
 camera.position.set(0,1.75,8);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=false;
 scene.add(new THREE.HemisphereLight(0xe6f7ff,0x334a40,2.1));
 const sun=new THREE.DirectionalLight(0xffe6bf,2.2);sun.position.set(-35,65,30);sun.castShadow=false;scene.add(sun);
 const mat=(color,roughness=.85)=>new THREE.MeshStandardMaterial({color,roughness});
-const groundMat=mat(0x426d61),roadMat=mat(0x354653),edgeMat=mat(0xe0c98f),stoneMat=mat(0x82969a);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(900,1400),groundMat);ground.rotation.x=-Math.PI/2;ground.position.set(0,-.12,-480);ground.receiveShadow=true;scene.add(ground);
+const groundMat=mat(0x426d61),roadMat=mat(0x354653),edgeMat=mat(0xe0c98f);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(900,1400),groundMat);ground.rotation.x=-Math.PI/2;ground.position.set(0,-.12,-480);scene.add(ground);
 const route=Object.keys(P);
 const progressKey='derasmap-ch05-firstperson-progress';
 let completed=Math.max(0,Math.min(route.length,Number(localStorage.getItem(progressKey)||0)));
@@ -37,7 +37,7 @@ function addRock(x,z,s){const o=new THREE.Mesh(new THREE.DodecahedronGeometry(s,
 for(let z=20;z>-900;z-=36){addTree(-27-Math.sin(z*.02)*4,z,.8+Math.abs(Math.sin(z))*.4);addTree(27+Math.cos(z*.025)*4,z,.8+Math.abs(Math.cos(z))*.4);if(z%44===0){addRock(-22,z-9,1.3);addRock(22,z-4,1.1)}}
 const road=new THREE.Mesh(new THREE.PlaneGeometry(34,1100),roadMat);road.rotation.x=-Math.PI/2;road.position.set(0,.015,-480);road.receiveShadow=true;scene.add(road);
 for(const x of [-17,17]){const curb=new THREE.Mesh(new THREE.BoxGeometry(.22,.18,1100),edgeMat);curb.position.set(x,.1,-480);scene.add(curb)}
-for(let z=18;z>-1040;z-=18){const dash=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,3.2),mat(0xd8d4b5));dash.position.set(0,.04,z);scene.add(dash)}
+for(let z=18;z>-1040;z-=32){const dash=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,3.2),mat(0xd8d4b5));dash.position.set(0,.04,z);scene.add(dash)}
 route.forEach((id,i)=>{
  const p=routePoint(i),data=P[id],group=new THREE.Group();group.position.set(p.x,0,p.z);scene.add(group);
  const glow=new THREE.Mesh(new THREE.TorusGeometry(3.25,.12,12,64),new THREE.MeshBasicMaterial({color:i<completed?0x79edb7:0x74e7ed}));glow.rotation.x=Math.PI/2;glow.position.y=.18;group.add(glow);
@@ -53,7 +53,7 @@ const prompt=document.querySelector('#prompt'),panel=document.querySelector('#st
 function updateHud(){document.querySelector('#progressText').textContent=completed+' / '+route.length+' محطة';document.querySelector('#progressFill').style.width=(completed/route.length*100)+'%'}
 function closestStation(){
  let best=null,dist=Infinity;
- for(const s of stations){if(s.index!==completed)continue;const d=camera.position.distanceTo(new THREE.Vector3(s.point.x,1.5,s.point.z));if(d<dist){best=s;dist=d}}
+ for(const s of stations){if(s.index>completed)continue;const d=camera.position.distanceTo(new THREE.Vector3(s.point.x,1.5,s.point.z));if(d<dist){best=s;dist=d}}
  return dist<9?best:null;
 }
 let currentQuiz={questions:[],index:0,correct:0,answered:false};
@@ -86,7 +86,7 @@ function openStation(s){
  document.querySelector('#stationPoints').innerHTML=(d.points||[]).map(x=>'<li>'+x+'</li>').join('');
  document.querySelector('#stationExample').textContent=d.example||'';
  currentQuiz={questions:makeStationQuestions(s.id),index:0,correct:0,answered:false};renderQuiz();
- const btn=document.querySelector('#completeStation');btn.textContent=s.index<completed?'تم اجتياز هذه المحطة ✓':'أنهيت المحطة — افتحي الطريق التالي';btn.disabled=s.index<completed;btn.hidden=s.index>=completed;
+ const btn=document.querySelector('#completeStation');btn.textContent=s.index<completed?'تم اجتياز هذه المحطة ✓':'أنهيت المحطة — افتحي الطريق التالي';btn.disabled=s.index<completed;btn.hidden=true;
 }
 function closePanel(){panelOpen=false;backdrop.classList.remove('open');if(started)canvas.requestPointerLock?.();}
 document.querySelector('#closePanel').onclick=closePanel;
